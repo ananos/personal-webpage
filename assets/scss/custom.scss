@@ -99,3 +99,9 @@
   -webkit-clip-path: polygon(25% 5%, 75% 5%, 100% 50%, 75% 95%, 25% 95%, 0% 50%);
   clip-path: polygon(25% 5%, 75% 5%, 100% 50%, 75% 95%, 25% 95%, 0% 50%);
 }
+
+/* Blog posts and pages carry tables and code, so they get a wider column
+   than the 760px default of the theme. */
+.article .article-container {
+  max-width: 960px;
+}

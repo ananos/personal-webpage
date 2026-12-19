@@ -1,8 +1,6 @@
 ---
 title: Orchestrators come and go, the abstractions stay
 date: 2026-12-19
-authors:
-  - anastassios-nanos
 summary: >-
   A discussion among friends on whether Kubernetes will still be mainstream in
   five years, and a look at what we had to change in an application each time
