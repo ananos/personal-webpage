@@ -521,11 +521,10 @@ kubectl get nodes -o wide
 
 Why go through the Python application? Couldn’t we just use `kubectl exec`?
 
-`urunit` starts our application. We don’t run a guest agent that
-can start a process on behalf of `kubectl exec`. We could put
-`/bin/sh` in the image and we’d still have the same problem. In
-this example the Python application itself gives us a way to run
-the command.
+urunc doesn’t support `kubectl exec` yet. `urunit` starts our
+application, and there’s nothing else in the guest that could start a
+second process for us. In this example the Python application itself
+gives us a way to run the command.
 
 ## So, what do we bet on?
 
@@ -545,12 +544,8 @@ How many developers at Uber had to learn Kubernetes the day their
 service moved over from Mesos? Someone did have to make sure they
 could still download a core dump.
 
-In our case we build a new image and select urunc in the pod template.
-We can still use `kubectl apply` to deploy the application. We find out
-what else changed the first time we try to run `kubectl exec`.
-
-I wonder how many of us would have thought of either of these when
-we started listing our requirements.
+I wonder how many of us would have thought of this when we started
+listing our requirements.
 
 There’s a catch in my original argument. If we do a good job of
 hiding the orchestrator from the application developer, we also make
