@@ -480,7 +480,13 @@ interface in user space. With [Kata Containers][kata] we can run the
 containers of a pod in a VM with a separate guest kernel. For instance,
 [AKS Pod Sandboxing][aks] uses Kata with Cloud Hypervisor as the virtual
 machine monitor. [Cloud Run][run] uses gVisor in its first-generation
-execution environment and a microVM in the second.
+execution environment and a microVM in the second. With [urunc][urunc],
+the image carries the guest itself, a unikernel or a small Linux, and
+the runtime boots it in a microVM.
+
+Note the difference from KubeVirt. There, the VM is the workload, with
+its own disks and operating system. Here, the VM is a boundary around a
+container. We still deploy an image in a pod.
 
 {{< figure src="fig-which-kernel.svg" alt="A container calls the host kernel. With gVisor, a kernel in user space handles the calls. In a microVM, a guest kernel does." caption="Which kernel handles the system calls of the application." >}}
 
@@ -488,7 +494,7 @@ What do we have to change in the application to use one of these runtimes?
 
 ### A small example with urunc
 
-I work on [urunc][urunc], so let me use an example from that project.
+I work on urunc, so let me use an example from that project.
 
 The [Agent Sandbox example][uruncdemo] uses a Python application that
 accepts a command over HTTP, runs it and returns the output. We’d like to
