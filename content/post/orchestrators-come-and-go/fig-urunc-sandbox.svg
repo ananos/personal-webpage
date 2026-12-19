@@ -1,0 +1,60 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 860 330" width="860" height="330" role="img" aria-labelledby="t d">
+<title id="t">The sandbox of the urunc example</title>
+<desc id="d">On the node, urunc starts QEMU, and QEMU boots a microVM. The guest runs a Linux kernel, the urunit init and the Python application. A client pod sends a command to the application over HTTP.</desc>
+<style>
+.zone{fill:#F5F6F8;stroke:#C9CFD6;stroke-width:1.4}
+.zone.dashed{fill:none;stroke-dasharray:7 6}
+.zone.tint{fill:#EEF3FA;stroke:#5C7A99}
+.box{fill:#FFFFFF;stroke:#0E2233;stroke-width:1.6}
+.box.on{fill:#FBEBD2;stroke:#B9761C;stroke-width:2}
+.edge{fill:none;stroke:#0E2233;stroke-width:1.5}
+.edge.dash{stroke-dasharray:6 5}
+.edge.on{stroke:#E7A33E;stroke-width:2}
+.head{fill:#0E2233}
+.head.on{fill:#E7A33E}
+.bar{fill:#C9CFD6;stroke:#0E2233;stroke-width:1.2}
+.bar.on{fill:#E7A33E;stroke:#B9761C}
+text{font-family:Inter, 'Helvetica Neue', Helvetica, Arial, sans-serif;fill:#4A5561;font-size:13px}
+.h{font-weight:700;fill:#0E2233;font-size:15px;letter-spacing:.02em}
+.b{font-weight:600;fill:#0E2233;font-size:14.5px}
+.mono{font-family:Menlo, 'SFMono-Regular', Consolas, monospace;font-weight:600;fill:#0E2233;font-size:14px}
+.sub{fill:#8A949E;font-size:12px}
+.el{fill:#4A5561;font-size:11.5px;font-style:italic}
+.val{fill:#0E2233;font-size:12px;font-weight:600}
+</style>
+<defs>
+<filter id="sk7" x="-2%" y="-2%" width="104%" height="104%"><feTurbulence type="fractalNoise" baseFrequency="0.035" numOctaves="2" seed="7" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="3.2"/></filter>
+<marker id="ah" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" class="head"/></marker>
+<marker id="ahon" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" class="head on"/></marker>
+</defs>
+<rect x="0" y="0" width="860" height="330" fill="#FFFFFF"/>
+<g filter="url(#sk7)">
+<rect class="zone" x="230" y="20" width="610" height="290" rx="3"/>
+<rect class="zone tint" x="480" y="58" width="334" height="236" rx="3"/>
+<rect class="box" x="20" y="94" width="170" height="58" rx="3"/>
+<polygon class="box" points="276,160 420,160 438,188.0 420,216 276,216 258,188.0"/>
+<polygon class="box" points="276,236 420,236 438,264.0 420,292 276,292 258,264.0"/>
+<rect class="box on" x="506" y="98" width="282" height="54" rx="3"/>
+<rect class="box" x="506" y="164" width="282" height="54" rx="3"/>
+<rect class="box" x="506" y="230" width="282" height="54" rx="3"/>
+<path class="edge on" d="M190.0 123.0 L502.0 125.0" marker-end="url(#ahon)"/>
+<path class="edge" d="M348.0 216.0 L348.0 232.0" marker-end="url(#ah)"/>
+<path class="edge" d="M438.0 264.0 L502.0 257.4" marker-end="url(#ah)"/>
+</g>
+<text x="246" y="46" class="h">node</text>
+<text x="824" y="46" class="sub" text-anchor="end">KVM</text>
+<text x="496" y="84" class="h">microVM</text>
+<text x="105.0" y="119.5" class="b" text-anchor="middle">client pod</text>
+<text x="105.0" y="136.5" class="sub" text-anchor="middle">curl</text>
+<text x="348.0" y="184.5" class="mono" text-anchor="middle">urunc</text>
+<text x="348.0" y="201.5" class="sub" text-anchor="middle">starts the monitor</text>
+<text x="348.0" y="260.5" class="b" text-anchor="middle">QEMU</text>
+<text x="348.0" y="277.5" class="sub" text-anchor="middle">boots the guest</text>
+<text x="647.0" y="121.5" class="b" text-anchor="middle">Python application</text>
+<text x="647.0" y="138.5" class="sub" text-anchor="middle">runs our command</text>
+<text x="647.0" y="187.5" class="mono" text-anchor="middle">urunit</text>
+<text x="647.0" y="204.5" class="sub" text-anchor="middle">the init of the guest</text>
+<text x="647.0" y="253.5" class="b" text-anchor="middle">Linux kernel</text>
+<text x="647.0" y="270.5" class="sub" text-anchor="middle">6.18.0urunc</text>
+<text x="276.00004005647963" y="115.98734202567393" class="el" text-anchor="middle">HTTP</text>
+</svg>

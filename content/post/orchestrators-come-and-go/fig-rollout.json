@@ -1,0 +1,28 @@
+{
+ "theme": "ink",
+ "width": 880,
+ "height": 220,
+ "title": "A rolling update of ten workers with a surge of two",
+ "desc": "Four steps of a rollout with maxUnavailable 0 and maxSurge 2. At the start the old ReplicaSet has ten pods and the new one has none. Then the new ReplicaSet starts two pods while the old one keeps ten. Once the two are ready, the old ReplicaSet goes down to eight and the new one starts two more. At the end the old ReplicaSet has no pods and the new one has ten.",
+ "zones": [
+  {"x": 20, "y": 20, "w": 195, "h": 180, "label": "Start", "style": "dashed"},
+  {"x": 235, "y": 20, "w": 195, "h": 180, "label": "Surge", "style": "dashed"},
+  {"x": 450, "y": 20, "w": 195, "h": 180, "label": "Replace", "style": "dashed"},
+  {"x": 665, "y": 20, "w": 195, "h": 180, "label": "Done", "style": "dashed"}
+ ],
+ "boxes": [
+  {"id": "o0", "x": 37, "y": 62, "w": 160, "h": 54, "title": "old ReplicaSet", "sub": "10 pods"},
+  {"id": "n0", "x": 37, "y": 130, "w": 160, "h": 54, "title": "new ReplicaSet", "sub": "no pods", "on": true},
+  {"id": "o1", "x": 252, "y": 62, "w": 160, "h": 54, "title": "old ReplicaSet", "sub": "10 pods"},
+  {"id": "n1", "x": 252, "y": 130, "w": 160, "h": 54, "title": "new ReplicaSet", "sub": "2 starting", "on": true},
+  {"id": "o2", "x": 467, "y": 62, "w": 160, "h": 54, "title": "old ReplicaSet", "sub": "8 pods"},
+  {"id": "n2", "x": 467, "y": 130, "w": 160, "h": 54, "title": "new ReplicaSet", "sub": "2 ready, 2 starting", "on": true},
+  {"id": "o3", "x": 682, "y": 62, "w": 160, "h": 54, "title": "old ReplicaSet", "sub": "no pods"},
+  {"id": "n3", "x": 682, "y": 130, "w": 160, "h": 54, "title": "new ReplicaSet", "sub": "10 pods", "on": true}
+ ],
+ "edges": [
+  {"from": "n0", "to": "n1"},
+  {"from": "n1", "to": "n2"},
+  {"from": "n2", "to": "n3", "dash": true}
+ ]
+}

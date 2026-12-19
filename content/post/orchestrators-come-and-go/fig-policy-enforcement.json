@@ -1,0 +1,34 @@
+{
+ "theme": "ink",
+ "width": 860,
+ "height": 330,
+ "title": "Where the egress rules of an agent are enforced",
+ "desc": "With a pod per sandbox, the sandbox has its own address and the network plugin of the node enforces the NetworkPolicy. With Agent Substrate, several actors share one worker pod and have no address of their own, so Substrate enforces the rules for each actor in its own gateway and allows destinations by hostname.",
+ "zones": [
+  {"x": 20, "y": 20, "w": 390, "h": 290, "label": "A pod per sandbox", "style": "dashed"},
+  {"x": 450, "y": 20, "w": 390, "h": 290, "label": "Many actors per worker pod", "style": "dashed"},
+  {"x": 470, "y": 58, "w": 350, "h": 88, "style": "tint"}
+ ],
+ "boxes": [
+  {"id": "pod", "x": 60, "y": 70, "w": 310, "h": 58, "title": "sandbox pod",
+   "sub": "has its own address"},
+  {"id": "plugin", "x": 60, "y": 162, "w": 310, "h": 58, "title": "network plugin",
+   "sub": "enforces the NetworkPolicy", "on": true},
+  {"id": "d1", "x": 60, "y": 252, "w": 310, "h": 42, "title": "destination"},
+
+  {"id": "a1", "x": 486, "y": 72, "w": 98, "h": 58, "title": "actor", "sub": "no address"},
+  {"id": "a2", "x": 596, "y": 72, "w": 98, "h": 58, "title": "actor", "sub": "no address"},
+  {"id": "a3", "x": 706, "y": 72, "w": 98, "h": 58, "title": "actor", "sub": "no address"},
+  {"id": "gw", "x": 490, "y": 172, "w": 310, "h": 58, "title": "Substrate gateway",
+   "sub": "allows by hostname, per actor", "on": true},
+  {"id": "d2", "x": 490, "y": 252, "w": 310, "h": 42, "title": "destination"}
+ ],
+ "edges": [
+  {"from": "pod", "to": "plugin"},
+  {"from": "plugin", "to": "d1"},
+  {"from": "a1", "to": "gw", "from_side": "bottom", "to_side": "top", "via": [[535, 152], [645, 152]]},
+  {"from": "a2", "to": "gw"},
+  {"from": "a3", "to": "gw", "from_side": "bottom", "to_side": "top", "via": [[755, 152], [645, 152]]},
+  {"from": "gw", "to": "d2"}
+ ]
+}

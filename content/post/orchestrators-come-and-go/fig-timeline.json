@@ -1,0 +1,30 @@
+{
+ "theme": "ink",
+ "width": 900,
+ "height": 250,
+ "title": "When each abstraction showed up, from 1999 to 2026",
+ "desc": "A sequence of tools and what each one left us with. Opsware in 1999, a policy for servers. vSphere in 2003, VMs that move between hosts. Mesos in 2009, two-level scheduling. Azure Cloud Services in 2010, the instance count. CloudFormation in 2011, a declarative template. Docker in 2013, the container image. Kubernetes in 2014, reconciliation and our own resources. Agent Substrate in 2026, agents that are not pods. The spacing is not to scale.",
+ "zones": [
+  {"x": 17, "y": 124, "w": 872, "h": 2, "style": "solid"}
+ ],
+ "boxes": [
+  {"id": "t0", "x": 17, "y": 30, "w": 186, "h": 60, "title": "Opsware", "sub": "a policy for servers"},
+  {"id": "t1", "x": 115, "y": 160, "w": 186, "h": 60, "title": "vSphere", "sub": "VMs that move"},
+  {"id": "t2", "x": 213, "y": 30, "w": 186, "h": 60, "title": "Mesos", "sub": "two-level scheduling"},
+  {"id": "t3", "x": 311, "y": 160, "w": 186, "h": 60, "title": "Azure Cloud Services", "sub": "the instance count"},
+  {"id": "t4", "x": 409, "y": 30, "w": 186, "h": 60, "title": "CloudFormation", "sub": "a declarative template"},
+  {"id": "t5", "x": 507, "y": 160, "w": 186, "h": 60, "title": "Docker", "sub": "the container image"},
+  {"id": "t6", "x": 605, "y": 30, "w": 186, "h": 60, "title": "Kubernetes", "sub": "controllers we can extend", "on": true},
+  {"id": "t7", "x": 703, "y": 160, "w": 186, "h": 60, "title": "Agent Substrate", "sub": "agents that are not pods"}
+ ],
+ "notes": [
+  {"x": 110, "y": 114, "anchor": "middle", "cls": "b", "text": "1999"},
+  {"x": 208, "y": 146, "anchor": "middle", "cls": "b", "text": "2003"},
+  {"x": 306, "y": 114, "anchor": "middle", "cls": "b", "text": "2009"},
+  {"x": 404, "y": 146, "anchor": "middle", "cls": "b", "text": "2010"},
+  {"x": 502, "y": 114, "anchor": "middle", "cls": "b", "text": "2011"},
+  {"x": 600, "y": 146, "anchor": "middle", "cls": "b", "text": "2013"},
+  {"x": 698, "y": 114, "anchor": "middle", "cls": "b", "text": "2014"},
+  {"x": 796, "y": 146, "anchor": "middle", "cls": "b", "text": "2026"}
+ ]
+}
