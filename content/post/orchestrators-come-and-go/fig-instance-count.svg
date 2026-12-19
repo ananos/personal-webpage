@@ -1,0 +1,45 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 820 170" width="820" height="170" role="img" aria-labelledby="t d">
+<title id="t">The instance count in three systems</title>
+<desc id="d">Windows Azure Cloud Services, Marathon on Mesos and a Kubernetes Deployment each let us state how many instances of a worker we want. Azure used an Instances element with a count attribute, Marathon an instances field and Kubernetes a replicas field.</desc>
+<style>
+.zone{fill:#F5F6F8;stroke:#C9CFD6;stroke-width:1.4}
+.zone.dashed{fill:none;stroke-dasharray:7 6}
+.zone.tint{fill:#EEF3FA;stroke:#5C7A99}
+.box{fill:#FFFFFF;stroke:#0E2233;stroke-width:1.6}
+.box.on{fill:#FBEBD2;stroke:#B9761C;stroke-width:2}
+.edge{fill:none;stroke:#0E2233;stroke-width:1.5}
+.edge.dash{stroke-dasharray:6 5}
+.edge.on{stroke:#E7A33E;stroke-width:2}
+.head{fill:#0E2233}
+.head.on{fill:#E7A33E}
+.bar{fill:#C9CFD6;stroke:#0E2233;stroke-width:1.2}
+.bar.on{fill:#E7A33E;stroke:#B9761C}
+text{font-family:Inter, 'Helvetica Neue', Helvetica, Arial, sans-serif;fill:#4A5561;font-size:13px}
+.h{font-weight:700;fill:#0E2233;font-size:15px;letter-spacing:.02em}
+.b{font-weight:600;fill:#0E2233;font-size:14.5px}
+.mono{font-family:Menlo, 'SFMono-Regular', Consolas, monospace;font-weight:600;fill:#0E2233;font-size:14px}
+.sub{fill:#8A949E;font-size:12px}
+.el{fill:#4A5561;font-size:11.5px;font-style:italic}
+.val{fill:#0E2233;font-size:12px;font-weight:600}
+</style>
+<defs>
+<filter id="sk7" x="-2%" y="-2%" width="104%" height="104%"><feTurbulence type="fractalNoise" baseFrequency="0.035" numOctaves="2" seed="7" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="3.2"/></filter>
+<marker id="ah" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" class="head"/></marker>
+<marker id="ahon" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" class="head on"/></marker>
+</defs>
+<rect x="0" y="0" width="820" height="170" fill="#FFFFFF"/>
+<g filter="url(#sk7)">
+<rect class="box" x="20" y="40" width="240" height="70" rx="3"/>
+<rect class="box" x="290" y="40" width="240" height="70" rx="3"/>
+<rect class="box on" x="560" y="40" width="240" height="70" rx="3"/>
+<path class="edge" d="M260.0 75.0 L286.0 75.0" marker-end="url(#ah)"/>
+<path class="edge" d="M530.0 75.0 L556.0 75.0" marker-end="url(#ah)"/>
+</g>
+<text x="140.0" y="71.5" class="b" text-anchor="middle">Azure Cloud Services</text>
+<text x="140.0" y="88.5" class="sub" text-anchor="middle">&lt;Instances count="10"/&gt;</text>
+<text x="410.0" y="71.5" class="b" text-anchor="middle">Marathon on Mesos</text>
+<text x="410.0" y="88.5" class="sub" text-anchor="middle">"instances": 10</text>
+<text x="680.0" y="71.5" class="b" text-anchor="middle">Kubernetes Deployment</text>
+<text x="680.0" y="88.5" class="sub" text-anchor="middle">replicas: 10</text>
+<text x="410" y="145" class="sub" text-anchor="middle">We state how many copies we want. The platform keeps that many running.</text>
+</svg>

@@ -1,6 +1,7 @@
 ---
 title: Orchestrators come and go, the abstractions stay
 date: 2026-12-19
+profile: false
 summary: >-
   A discussion among friends on whether Kubernetes will still be mainstream in
   five years, and a look at what we had to change in an application each time
@@ -108,6 +109,8 @@ much in use.
 | Keep a service up across several machines | [Marathon][marathon] on Mesos, [Docker Swarm][swarm] | The application and the number of instances |
 | Run a mix of containers, Java applications and VMs | [Nomad][drivers] | A task and the driver that runs it |
 
+{{< figure src="fig-instance-count.svg" alt="Azure Cloud Services, Marathon on Mesos and a Kubernetes Deployment each take a number of instances." caption="The instance count in Azure Cloud Services, Marathon and a Kubernetes Deployment." >}}
+
 Say we change a resource behind CloudFormation’s back. We can ask
 CloudFormation to [detect the change][drift]. For supported resources,
 we can also apply a [drift-aware change set][changeset] to bring the
@@ -139,6 +142,8 @@ the Horizontal Pod Autoscaler (HPA) can adjust the replica count based on
 the queue length. If the scheduler can’t find a machine for a new pod, a
 [node autoscaler][nodes] such as Cluster Autoscaler or Karpenter can
 provision more capacity.
+
+{{< figure src="fig-scaling-loops.svg" alt="KEDA, the HPA, the ReplicaSet controller, the scheduler and a node autoscaler, one after the other." caption="The control loops between a queued request and a running worker." >}}
 
 How long does it take from the time we submit a request to the time we
 start compiling? With the [default settings][polling], KEDA polls every
@@ -215,6 +220,8 @@ We’re back to two levels of scheduling. With Mesos, the framework got
 an offer for resources on a machine. In this case, Kubernetes has already
 scheduled the worker pods by the time Substrate has to find a worker for
 our agent.
+
+{{< figure src="fig-two-levels.svg" alt="Mesos offers resources to Marathon. With Agent Substrate, Kubernetes places the worker pods and Substrate picks a worker for each actor." caption="Two levels of scheduling, in Mesos and in Agent Substrate on Kubernetes." >}}
 
 On December 17, 2026, [Google published the results][benchmark] of two
 experiments with Agent Substrate on GKE and named Nous Research and
@@ -295,6 +302,8 @@ containers of a pod in a VM with a separate guest kernel. For instance,
 [AKS Pod Sandboxing][aks] uses Kata with Cloud Hypervisor as the virtual
 machine monitor. [Cloud Run][run] uses gVisor in its first-generation
 execution environment and a microVM in the second.
+
+{{< figure src="fig-which-kernel.svg" alt="A container calls the host kernel. With gVisor, a kernel in user space handles the calls. In a microVM, a guest kernel does." caption="Which kernel handles the system calls of the application." >}}
 
 What do we have to change in the application to use one of these runtimes?
 

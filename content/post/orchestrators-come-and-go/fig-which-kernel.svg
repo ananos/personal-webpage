@@ -1,0 +1,67 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 840 350" width="840" height="350" role="img" aria-labelledby="t d">
+<title id="t">Which kernel handles the system calls of the application</title>
+<desc id="d">In a plain container, the application calls the host kernel, which it shares with every other container on the node. With gVisor, a kernel implemented in user space handles the system calls of the application. With a microVM runtime such as Kata Containers or urunc, the application calls a guest kernel inside a VM, and a monitor on the host runs the VM through KVM.</desc>
+<style>
+.zone{fill:#F5F6F8;stroke:#C9CFD6;stroke-width:1.4}
+.zone.dashed{fill:none;stroke-dasharray:7 6}
+.zone.tint{fill:#EEF3FA;stroke:#5C7A99}
+.box{fill:#FFFFFF;stroke:#0E2233;stroke-width:1.6}
+.box.on{fill:#FBEBD2;stroke:#B9761C;stroke-width:2}
+.edge{fill:none;stroke:#0E2233;stroke-width:1.5}
+.edge.dash{stroke-dasharray:6 5}
+.edge.on{stroke:#E7A33E;stroke-width:2}
+.head{fill:#0E2233}
+.head.on{fill:#E7A33E}
+.bar{fill:#C9CFD6;stroke:#0E2233;stroke-width:1.2}
+.bar.on{fill:#E7A33E;stroke:#B9761C}
+text{font-family:Inter, 'Helvetica Neue', Helvetica, Arial, sans-serif;fill:#4A5561;font-size:13px}
+.h{font-weight:700;fill:#0E2233;font-size:15px;letter-spacing:.02em}
+.b{font-weight:600;fill:#0E2233;font-size:14.5px}
+.mono{font-family:Menlo, 'SFMono-Regular', Consolas, monospace;font-weight:600;fill:#0E2233;font-size:14px}
+.sub{fill:#8A949E;font-size:12px}
+.el{fill:#4A5561;font-size:11.5px;font-style:italic}
+.val{fill:#0E2233;font-size:12px;font-weight:600}
+</style>
+<defs>
+<filter id="sk7" x="-2%" y="-2%" width="104%" height="104%"><feTurbulence type="fractalNoise" baseFrequency="0.035" numOctaves="2" seed="7" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="3.2"/></filter>
+<marker id="ah" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" class="head"/></marker>
+<marker id="ahon" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" class="head on"/></marker>
+</defs>
+<rect x="0" y="0" width="840" height="350" fill="#FFFFFF"/>
+<g filter="url(#sk7)">
+<rect class="zone dashed" x="20" y="20" width="250" height="310" rx="3"/>
+<rect class="zone dashed" x="295" y="20" width="250" height="310" rx="3"/>
+<rect class="zone dashed" x="570" y="20" width="250" height="310" rx="3"/>
+<rect class="zone tint" x="582" y="58" width="226" height="162" rx="3"/>
+<rect class="box" x="45" y="72" width="200" height="52" rx="3"/>
+<rect class="box on" x="45" y="252" width="200" height="56" rx="3"/>
+<rect class="box" x="320" y="72" width="200" height="52" rx="3"/>
+<rect class="box on" x="320" y="156" width="200" height="56" rx="3"/>
+<rect class="box" x="320" y="252" width="200" height="56" rx="3"/>
+<rect class="box" x="595" y="72" width="200" height="52" rx="3"/>
+<rect class="box on" x="595" y="156" width="200" height="56" rx="3"/>
+<rect class="box" x="595" y="252" width="200" height="56" rx="3"/>
+<path class="edge" d="M145.0 124.0 L145.0 248.0" marker-end="url(#ah)"/>
+<path class="edge" d="M420.0 124.0 L420.0 152.0" marker-end="url(#ah)"/>
+<path class="edge" d="M420.0 212.0 L420.0 248.0" marker-end="url(#ah)"/>
+<path class="edge" d="M695.0 124.0 L695.0 152.0" marker-end="url(#ah)"/>
+<path class="edge" d="M695.0 212.0 L695.0 248.0" marker-end="url(#ah)"/>
+</g>
+<text x="36" y="46" class="h">Container</text>
+<text x="311" y="46" class="h">gVisor</text>
+<text x="586" y="46" class="h">microVM</text>
+<text x="145.0" y="103.0" class="b" text-anchor="middle">application</text>
+<text x="145.0" y="276.5" class="b" text-anchor="middle">host kernel</text>
+<text x="145.0" y="293.5" class="sub" text-anchor="middle">shared with the other pods</text>
+<text x="420.0" y="103.0" class="b" text-anchor="middle">application</text>
+<text x="420.0" y="180.5" class="b" text-anchor="middle">gVisor</text>
+<text x="420.0" y="197.5" class="sub" text-anchor="middle">a kernel in user space</text>
+<text x="420.0" y="276.5" class="b" text-anchor="middle">host kernel</text>
+<text x="420.0" y="293.5" class="sub" text-anchor="middle">sees fewer system calls</text>
+<text x="695.0" y="103.0" class="b" text-anchor="middle">application</text>
+<text x="695.0" y="180.5" class="b" text-anchor="middle">guest kernel</text>
+<text x="695.0" y="197.5" class="sub" text-anchor="middle">inside the VM</text>
+<text x="695.0" y="276.5" class="b" text-anchor="middle">host kernel</text>
+<text x="695.0" y="293.5" class="sub" text-anchor="middle">KVM and a monitor</text>
+<text x="189.0" y="190.0" class="el" text-anchor="middle">system calls</text>
+</svg>

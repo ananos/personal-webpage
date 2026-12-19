@@ -1,0 +1,53 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 190" width="900" height="190" role="img" aria-labelledby="t d">
+<title id="t">The control loops between a queued request and a running worker</title>
+<desc id="d">KEDA watches the queue and activates the first replica. The Horizontal Pod Autoscaler sets the replica count. The ReplicaSet controller creates or deletes pods and is the one that decides which pods go away on scale down. The scheduler places each new pod. If no machine has room, a node autoscaler adds one.</desc>
+<style>
+.zone{fill:#F5F6F8;stroke:#C9CFD6;stroke-width:1.4}
+.zone.dashed{fill:none;stroke-dasharray:7 6}
+.zone.tint{fill:#EEF3FA;stroke:#5C7A99}
+.box{fill:#FFFFFF;stroke:#0E2233;stroke-width:1.6}
+.box.on{fill:#FBEBD2;stroke:#B9761C;stroke-width:2}
+.edge{fill:none;stroke:#0E2233;stroke-width:1.5}
+.edge.dash{stroke-dasharray:6 5}
+.edge.on{stroke:#E7A33E;stroke-width:2}
+.head{fill:#0E2233}
+.head.on{fill:#E7A33E}
+.bar{fill:#C9CFD6;stroke:#0E2233;stroke-width:1.2}
+.bar.on{fill:#E7A33E;stroke:#B9761C}
+text{font-family:Inter, 'Helvetica Neue', Helvetica, Arial, sans-serif;fill:#4A5561;font-size:13px}
+.h{font-weight:700;fill:#0E2233;font-size:15px;letter-spacing:.02em}
+.b{font-weight:600;fill:#0E2233;font-size:14.5px}
+.mono{font-family:Menlo, 'SFMono-Regular', Consolas, monospace;font-weight:600;fill:#0E2233;font-size:14px}
+.sub{fill:#8A949E;font-size:12px}
+.el{fill:#4A5561;font-size:11.5px;font-style:italic}
+.val{fill:#0E2233;font-size:12px;font-weight:600}
+</style>
+<defs>
+<filter id="sk7" x="-2%" y="-2%" width="104%" height="104%"><feTurbulence type="fractalNoise" baseFrequency="0.035" numOctaves="2" seed="7" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="3.2"/></filter>
+<marker id="ah" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" class="head"/></marker>
+<marker id="ahon" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" class="head on"/></marker>
+</defs>
+<rect x="0" y="0" width="900" height="190" fill="#FFFFFF"/>
+<g filter="url(#sk7)">
+<rect class="box" x="10" y="50" width="140" height="70" rx="3"/>
+<rect class="box" x="195" y="50" width="140" height="70" rx="3"/>
+<rect class="box on" x="380" y="50" width="140" height="70" rx="3"/>
+<rect class="box" x="565" y="50" width="140" height="70" rx="3"/>
+<rect class="box" x="750" y="50" width="140" height="70" rx="3"/>
+<path class="edge" d="M150.0 85.0 L191.0 85.0" marker-end="url(#ah)"/>
+<path class="edge" d="M335.0 85.0 L376.0 85.0" marker-end="url(#ah)"/>
+<path class="edge" d="M520.0 85.0 L561.0 85.0" marker-end="url(#ah)"/>
+<path class="edge dash" d="M705.0 85.0 L746.0 85.0" marker-end="url(#ah)"/>
+</g>
+<text x="80.0" y="81.5" class="b" text-anchor="middle">KEDA</text>
+<text x="80.0" y="98.5" class="sub" text-anchor="middle">watches the queue</text>
+<text x="265.0" y="81.5" class="b" text-anchor="middle">HPA</text>
+<text x="265.0" y="98.5" class="sub" text-anchor="middle">sets the replicas</text>
+<text x="450.0" y="81.5" class="b" text-anchor="middle">ReplicaSet</text>
+<text x="450.0" y="98.5" class="sub" text-anchor="middle">picks the pods</text>
+<text x="635.0" y="81.5" class="b" text-anchor="middle">scheduler</text>
+<text x="635.0" y="98.5" class="sub" text-anchor="middle">places each pod</text>
+<text x="820.0" y="81.5" class="b" text-anchor="middle">node autoscaler</text>
+<text x="820.0" y="98.5" class="sub" text-anchor="middle">adds a machine</text>
+<text x="450" y="160" class="sub" text-anchor="middle">Each box is a separate control loop. On scale down, the ReplicaSet controller decides which pods go away.</text>
+</svg>

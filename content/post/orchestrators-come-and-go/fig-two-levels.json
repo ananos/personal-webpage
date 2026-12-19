@@ -1,0 +1,36 @@
+{
+ "theme": "ink",
+ "width": 840,
+ "height": 370,
+ "title": "Two levels of scheduling, in Mesos and in Agent Substrate on Kubernetes",
+ "desc": "In Mesos, the master offers resources on a machine to a framework such as Marathon, and the framework decides which task to run there. With Agent Substrate on Kubernetes, the Kubernetes scheduler has already placed a pool of worker pods, and the Substrate scheduler picks a worker for each actor it resumes. Substrate keeps one record per actor in PostgreSQL.",
+ "zones": [
+  {"x": 20, "y": 20, "w": 380, "h": 330, "label": "Mesos", "style": "dashed"},
+  {"x": 440, "y": 20, "w": 380, "h": 330, "label": "Kubernetes + Agent Substrate", "style": "dashed"}
+ ],
+ "boxes": [
+  {"id": "marathon", "x": 60, "y": 70, "w": 300, "h": 62, "title": "Marathon",
+   "sub": "decides which task to run", "on": true},
+  {"id": "mesos", "x": 60, "y": 172, "w": 300, "h": 62, "title": "Mesos master",
+   "sub": "offers CPUs and memory on a machine"},
+  {"id": "machines", "x": 60, "y": 274, "w": 300, "h": 56, "title": "machines",
+   "sub": "run the tasks"},
+
+  {"id": "substrate", "x": 480, "y": 70, "w": 180, "h": 62, "title": "Substrate",
+   "sub": "picks a worker per actor", "on": true},
+  {"id": "pg", "x": 690, "y": 66, "w": 110, "h": 70, "title": "PostgreSQL",
+   "sub": "a row per actor", "shape": "cyl"},
+  {"id": "workers", "x": 480, "y": 172, "w": 320, "h": 62, "title": "worker pods",
+   "sub": "run the actors"},
+  {"id": "kube", "x": 480, "y": 274, "w": 320, "h": 56, "title": "Kubernetes scheduler",
+   "sub": "has already placed the worker pods"}
+ ],
+ "edges": [
+  {"from": "mesos", "to": "marathon", "label": "offer", "label_dx": 26, "label_dy": 4},
+  {"from": "mesos", "to": "machines", "label": "task", "label_dx": 24, "label_dy": 4},
+  {"from": "substrate", "to": "pg", "both": true},
+  {"from": "substrate", "to": "workers", "from_side": "bottom", "to_side": "top",
+   "via": [[570, 152], [640, 152]], "label": "actor", "label_dx": 0, "label_dy": -6, "on": true},
+  {"from": "kube", "to": "workers", "label": "pod", "label_dx": 22, "label_dy": 4}
+ ]
+}

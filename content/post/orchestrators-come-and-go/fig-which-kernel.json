@@ -1,0 +1,37 @@
+{
+ "theme": "ink",
+ "width": 840,
+ "height": 350,
+ "title": "Which kernel handles the system calls of the application",
+ "desc": "In a plain container, the application calls the host kernel, which it shares with every other container on the node. With gVisor, a kernel implemented in user space handles the system calls of the application. With a microVM runtime such as Kata Containers or urunc, the application calls a guest kernel inside a VM, and a monitor on the host runs the VM through KVM.",
+ "zones": [
+  {"x": 20, "y": 20, "w": 250, "h": 310, "label": "Container", "style": "dashed"},
+  {"x": 295, "y": 20, "w": 250, "h": 310, "label": "gVisor", "style": "dashed"},
+  {"x": 570, "y": 20, "w": 250, "h": 310, "label": "microVM", "style": "dashed"},
+  {"x": 582, "y": 58, "w": 226, "h": 162, "style": "tint"}
+ ],
+ "boxes": [
+  {"id": "a1", "x": 45, "y": 72, "w": 200, "h": 52, "title": "application"},
+  {"id": "h1", "x": 45, "y": 252, "w": 200, "h": 56, "title": "host kernel",
+   "sub": "shared with the other pods", "on": true},
+
+  {"id": "a2", "x": 320, "y": 72, "w": 200, "h": 52, "title": "application"},
+  {"id": "g2", "x": 320, "y": 156, "w": 200, "h": 56, "title": "gVisor",
+   "sub": "a kernel in user space", "on": true},
+  {"id": "h2", "x": 320, "y": 252, "w": 200, "h": 56, "title": "host kernel",
+   "sub": "sees fewer system calls"},
+
+  {"id": "a3", "x": 595, "y": 72, "w": 200, "h": 52, "title": "application"},
+  {"id": "g3", "x": 595, "y": 156, "w": 200, "h": 56, "title": "guest kernel",
+   "sub": "inside the VM", "on": true},
+  {"id": "h3", "x": 595, "y": 252, "w": 200, "h": 56, "title": "host kernel",
+   "sub": "KVM and a monitor"}
+ ],
+ "edges": [
+  {"from": "a1", "to": "h1", "label": "system calls", "label_dx": 44, "label_dy": 4},
+  {"from": "a2", "to": "g2"},
+  {"from": "g2", "to": "h2"},
+  {"from": "a3", "to": "g3"},
+  {"from": "g3", "to": "h3"}
+ ]
+}
