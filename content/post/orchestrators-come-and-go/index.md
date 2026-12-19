@@ -33,6 +33,9 @@ systems and research side and I haven’t operated most of them in production.
 I was particularly interested in what we had to change in an application
 each time we changed the software underneath it.
 
+What I found is that we kept the abstractions and swapped the software
+that implements them.
+
 Say we run a build service. I’d like to answer four questions.
 
 1. Who makes sure our workers keep running?
@@ -107,6 +110,9 @@ The Deployment itself was [alpha in 1.1 and beta in 1.2][k12]. It became
 
 ### What we asked these systems to do
 
+Here’s what we asked some of these systems to do, and what we had to
+specify.
+
 | Task | Examples | What we specified |
 | --- | --- | --- |
 | Keep a set of machines configured the same way | [CFEngine][cfengine], [Opsware][opsware] | The configuration policy |
@@ -116,7 +122,7 @@ The Deployment itself was [alpha in 1.1 and beta in 1.2][k12]. It became
 | Keep a service up across several machines | [Marathon][marathon] on Mesos, [Docker swarm mode][swarm] | The application and the number of instances |
 | Run a mix of containers, Java applications and VMs | [Nomad][drivers] | A task and the driver that runs it |
 
-Say we change a resource without going through CloudFormation.
+What if we change a resource without going through CloudFormation?
 We can ask CloudFormation to [detect the change][drift]. For supported
 resources, we can also apply a [drift-aware change set][changeset] to
 bring the resource back in sync with the template.
@@ -139,9 +145,9 @@ in 2003.
 Back to our builds. Why keep ten workers around when the queue is empty?
 
 We can use [KEDA][keda] to scale the Deployment down to zero. In the
-CNCF surveys, 16% of respondents to the question on graduated projects
-reported using KEDA in production in [2024][cncf24] and 22% in
-[2025][cncf25projects].
+[2024 CNCF survey][cncf24], 16% of the respondents to the question on
+graduated projects used KEDA in production. In [2025][cncf25projects],
+22% did.
 
 When the first request comes in, KEDA sets the replica count of our
 Deployment to one. From then on, the Horizontal Pod Autoscaler (HPA)
@@ -177,7 +183,7 @@ groups we’ve configured. [Karpenter][karpenter] can pick the type of
 machine to launch based on the pending pods and the constraints we’ve
 set in the NodePool. We can use the same Deployment with either one.
 
-In [Datadog’s sample][datadog], Karpenter provisioned about 11% of
+Among [Datadog’s customers][datadog], Karpenter provisioned about 11% of
 the Kubernetes nodes in October 2023 and 34% in October 2025. Over the
 same period, Cluster Autoscaler’s share went from about 40% to 25%.
 
@@ -190,7 +196,7 @@ of its tasks to run there, or decline it. Another framework could use the
 same cluster to schedule batch jobs.
 
 In July 2024, [Uber finished migrating its shared stateless services][uber]
-from Mesos to Kubernetes. To give you an idea of the scale, Uber reports
+from Mesos to Kubernetes. To get an idea of the scale, Uber reports
 roughly 4,000 services on 3 million cores. In 2025, Apache moved
 [Mesos to the Attic][attic].
 
@@ -224,7 +230,7 @@ active sandbox has its own pod. We can use persistent storage and keep
 a pool of sandboxes ready to use. How many sandboxes we need per agent
 is up to us.
 
-[Agent Substrate][substrate] takes a different approach. In this example,
+[Agent Substrate][substrate] takes a different approach. In our example,
 we’d represent each coding agent as an actor. Substrate keeps a record
 for each actor in PostgreSQL and has [its own scheduler][architecture].
 When we suspend an actor, we can save its state and free up the worker.
@@ -265,8 +271,8 @@ having to schedule a new pod for it.
 
 ### Which instance gets the next request?
 
-In the meantime, our agent has sent another request to the model. Say
-we have two instances of the model running. One has already processed
+In the meantime, our agent has sent another request to the model. We
+have two instances of the model running. One has already processed
 most of the prompt and still has the corresponding entries in its
 key-value cache. Can we send the request to that instance? What if
 there are another 100 requests waiting there?
@@ -290,7 +296,7 @@ A build worker has to fetch the sources and upload the binaries to our
 artifact store. It has no reason to talk to the other workers, or to
 the database of some other team.
 
-Let’s start with the upload. Say we run three copies of the artifact
+Let’s start with the upload. We run three copies of the artifact
 store. Which address do we give our workers?
 
 With [Nomad’s default networking][nomadnet], we’d use the address of
@@ -300,14 +306,12 @@ port on any node of the swarm.
 
 In Kubernetes, each pod on the [pod network][netmodel] gets its own
 IP address. Two pods can talk to each other without address translation.
-If we set `hostNetwork: true`, the pod shares the node’s network
-namespace instead.
 
 On Linux we typically use a [Container Network Interface][cni] (CNI)
 plugin to set up the pod’s network. CNI didn’t start in Kubernetes
 either. CoreOS proposed it for their own container runtime. In January
-2016, [a post on the Kubernetes blog][libnetwork] explained why they
-picked CNI over Docker’s network drivers. One of the reasons was that
+2016, [a post on the Kubernetes blog][libnetwork] explained why
+Kubernetes picked CNI over Docker’s network drivers. One of the reasons was that
 we could wrap a CNI plugin in a shell script.
 
 ### What happens when we replace a pod?
@@ -321,8 +325,8 @@ How does a packet sent to that address get to one of the three pods?
 
 On Linux, `kube-proxy` still uses [iptables by default][virtualips].
 For the first packet of a new connection, the kernel goes through the
-Service rules one by one until it finds a match. If we have 10,000 Services,
-we may have to go through thousands of rules for a single connection.
+Service rules one by one until it finds a match. With 10,000 Services,
+it may have to go through thousands of rules for a single connection.
 
 With [nftables][nft], the kernel looks up the Service in a map. IPVS
 was another option, [deprecated in v1.35][ipvs]. With [Cilium][kpr], we
@@ -367,8 +371,8 @@ Both selectors go in the same list entry. If we used two entries, we’d
 allow connections to *all* pods in `artifacts` and to any pod labeled
 `app: artifact-store` in `builds`.
 
-The store has to allow the incoming connection as well. We don’t
-need an extra rule for the replies.
+If a policy selects the store, it has to allow the incoming connection
+as well. We don’t need an extra rule for the replies.
 
 We haven’t allowed other pods to open a connection to a worker. Traffic
 to and from the worker’s own node is an exception. If another policy
@@ -391,11 +395,11 @@ there’s no field for a hostname. [Cilium][fqdn] lets us do this in a
 Our coding agent runs commands we haven’t read. Where should it be able
 to connect?
 
-Say we use a `SandboxTemplate` in Agent Sandbox. By default the
-controller manages the network policy (`networkPolicyManagement` is
-`Managed`). What happens if we don’t supply a policy?
+With a `SandboxTemplate` in Agent Sandbox, the controller manages the
+network policy by default (`networkPolicyManagement` is `Managed`).
+What happens if we don’t supply a policy?
 
-The [one the controller creates][sandboxnet] lets the sandbox reach
+The [policy the controller creates][sandboxnet] lets the sandbox reach
 the public Internet. It blocks access to private addresses and the cloud
 metadata server. It only allows incoming connections from the sandbox
 router.
@@ -403,8 +407,8 @@ router.
 With [Agent Substrate on GKE][substratedocs] we have to explicitly
 allow an external hostname before our actor can connect to it.
 
-Let’s say we want only one of our two agents to fetch the sources
-from `github.com`. They both run on the same worker.
+We have two agents on the same worker, and only one of them should
+fetch the sources from `github.com`.
 
 Each actor has a [private network][actornet] inside its sandbox.
 Neither gets a separate Kubernetes pod IP. We can select the worker
@@ -464,7 +468,7 @@ Note the difference from KubeVirt. There, the VM is the workload, with
 its own disks and operating system. Here, the VM is a boundary around a
 container. We still deploy an image in a pod.
 
-{{< diagram src="fig-which-kernel.svg" alt="A container calls the host kernel. With gVisor, a kernel in user space handles the calls. In a microVM, a guest kernel does." caption="The host kernel, gVisor or the guest kernel handles the call to `uname`." >}}
+{{< diagram src="fig-which-kernel.svg" alt="A container calls the host kernel. With gVisor, a kernel in user space handles the calls. In a microVM, a guest kernel does." caption="The host kernel, gVisor or the guest kernel handles the system calls of the application." >}}
 
 ### A small example with urunc
 
@@ -491,8 +495,8 @@ spec:
 
 Here we create a standalone `Sandbox`. The policy that the controller
 creates for a `SandboxTemplate` doesn’t apply. The [example][uruncdemo]
-sets `spec.service` to `true`. The controller creates a headless Service
-called `urunc-example`.
+sets `spec.service` to `true`, so the controller creates a headless
+Service called `urunc-example`.
 
 {{< diagram src="fig-urunc-sandbox.svg" alt="On the node, urunc starts QEMU, which boots a microVM with a Linux kernel, urunit and the Python application. A client pod reaches the application over HTTP." caption="We send `uname -r` over HTTP. The Python server runs it inside the VM." >}}
 
@@ -511,8 +515,8 @@ Here’s the output from the [example][uname].
 {"stdout":"6.18.0urunc\n","stderr":"","exit_code":0,"timed_out":false}
 ```
 
-We can check which node runs the sandbox and compare the above with
-the kernel version on that node.
+We can check which node runs the sandbox and compare it with the
+kernel version on that node.
 
 ```sh
 kubectl get pods -l sandbox=urunc -o wide
@@ -528,6 +532,8 @@ gives us a way to run the command.
 
 ## So, what do we bet on?
 
+Here’s what we kept and what changed for each of the four questions.
+
 | Question | What we kept | What changed |
 | --- | --- | --- |
 | Who keeps the workers running? | The number of instances we ask for | How the system replaces a failed worker and adds machines |
@@ -540,6 +546,10 @@ Kubernetes in production. The corresponding figures were 66% in 2023
 and 80% in 2024. The samples differ from year to year. Even if we asked
 exactly the same people every year, I’m not sure this would settle our bet.
 
+There’s a catch in my original argument. If we do a good job of
+hiding the orchestrator from the application developer, we also make
+it easier to replace it. Uber did exactly that with Mesos.
+
 How many developers at Uber had to learn Kubernetes the day their
 service moved over from Mesos? Someone did have to make sure they
 could still download a core dump.
@@ -547,12 +557,8 @@ could still download a core dump.
 I wonder how many of us would have thought of this when we started
 listing our requirements.
 
-There’s a catch in my original argument. If we do a good job of
-hiding the orchestrator from the application developer, we also make
-it easier to replace it. Uber did exactly that with Mesos.
-
 One of my friends bets Kubernetes won’t be mainstream in 2031. I’d still
-take the bet. My guess is that quite a few of us will be running
+bet against him. My guess is that quite a few of us will be running
 Kubernetes in five years and that fewer of us will have to deal with
 the Kubernetes API to deploy an application.
 
@@ -560,6 +566,9 @@ I’d like to ask the same people two questions then.
 
 1. Does your application run on Kubernetes?
 2. When was the last time you had to write a pod spec to deploy it?
+
+I’m curious to see how many people answer “yes” to the first question
+and “never” to the second one.
 
 [azure2010]: https://learn.microsoft.com/en-us/archive/msdn-magazine/2010/january/cloud-patterns-designing-services-for-microsoft-azure
 [azurepackage]: https://learn.microsoft.com/en-us/previous-versions/azure/cloud-services/cloud-services-model-and-package
