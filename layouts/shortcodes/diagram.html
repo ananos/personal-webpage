@@ -1,0 +1,17 @@
+{{- $src := .Page.Resources.GetMatch (.Get "src") -}}
+{{- /* Embed the palette so it also works when opening the SVG directly. */ -}}
+{{- $css := resources.Get "diagram.css" -}}
+{{- $svg := replace $src.Content "</svg>" (printf "<style>%s</style></svg>" $css.Content) -}}
+{{- $path := path.Join "diagrams" .Page.File.Dir $src.Name -}}
+{{- $image := resources.FromString $path $svg | fingerprint -}}
+{{- $id := printf "diagram-%d" .Ordinal -}}
+<figure class="article-diagram">
+  <div class="diagram-scroll" tabindex="0" role="group" aria-labelledby="{{ $id }}">
+    <img src="{{ $image.RelPermalink }}" alt="{{ .Get "alt" }}" loading="lazy">
+  </div>
+  <div class="diagram-tools">
+    <span>Scroll sideways to read</span>
+    <a class="diagram-link" href="{{ $image.RelPermalink }}" aria-describedby="{{ $id }}">Open full diagram</a>
+  </div>
+  <figcaption id="{{ $id }}">{{ .Get "caption" | markdownify }}</figcaption>
+</figure>

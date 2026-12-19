@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 250" width="900" height="250" role="img" aria-labelledby="t d">
-<title id="t">When each abstraction showed up, from 1999 to 2026</title>
-<desc id="d">A sequence of tools and what each one left us with. Opsware in 1999, a policy for servers. vSphere in 2003, VMs that move between hosts. Mesos in 2009, two-level scheduling. Azure Cloud Services in 2010, the instance count. CloudFormation in 2011, a declarative template. Docker in 2013, the container image. Kubernetes in 2014, reconciliation and our own resources. Agent Substrate in 2026, agents that are not pods. The spacing is not to scale.</desc>
+<title id="t">Some of the systems we used to deploy and run applications</title>
+<desc id="d">Opsware in 2002, server configuration. VMware vMotion in 2003, live migration. Mesos in 2009, two-level scheduling. Azure Cloud Services in 2010, the instance count. CloudFormation in 2011, a declarative template. Docker in 2013, the container image. Kubernetes in 2014, replication controllers. Agent Substrate in 2026, actors on worker pods. The spacing is not to scale.</desc>
 <style>
 .zone{fill:#F5F6F8;stroke:#C9CFD6;stroke-width:1.4}
 .zone.dashed{fill:none;stroke-dasharray:7 6}
@@ -41,8 +41,8 @@ text{font-family:Inter, 'Helvetica Neue', Helvetica, Arial, sans-serif;fill:#4A5
 </g>
 <text x="110.0" y="56.5" class="b" text-anchor="middle">Opsware</text>
 <text x="110.0" y="73.5" class="sub" text-anchor="middle">a policy for servers</text>
-<text x="208.0" y="186.5" class="b" text-anchor="middle">vSphere</text>
-<text x="208.0" y="203.5" class="sub" text-anchor="middle">VMs that move</text>
+<text x="208.0" y="186.5" class="b" text-anchor="middle">VMware vMotion</text>
+<text x="208.0" y="203.5" class="sub" text-anchor="middle">live migration</text>
 <text x="306.0" y="56.5" class="b" text-anchor="middle">Mesos</text>
 <text x="306.0" y="73.5" class="sub" text-anchor="middle">two-level scheduling</text>
 <text x="404.0" y="186.5" class="b" text-anchor="middle">Azure Cloud Services</text>
@@ -52,10 +52,10 @@ text{font-family:Inter, 'Helvetica Neue', Helvetica, Arial, sans-serif;fill:#4A5
 <text x="600.0" y="186.5" class="b" text-anchor="middle">Docker</text>
 <text x="600.0" y="203.5" class="sub" text-anchor="middle">the container image</text>
 <text x="698.0" y="56.5" class="b" text-anchor="middle">Kubernetes</text>
-<text x="698.0" y="73.5" class="sub" text-anchor="middle">controllers we can extend</text>
+<text x="698.0" y="73.5" class="sub" text-anchor="middle">replication controllers</text>
 <text x="796.0" y="186.5" class="b" text-anchor="middle">Agent Substrate</text>
-<text x="796.0" y="203.5" class="sub" text-anchor="middle">agents that are not pods</text>
-<text x="110" y="114" class="b" text-anchor="middle">1999</text>
+<text x="796.0" y="203.5" class="sub" text-anchor="middle">actors on worker pods</text>
+<text x="110" y="114" class="b" text-anchor="middle">2002</text>
 <text x="208" y="146" class="b" text-anchor="middle">2003</text>
 <text x="306" y="114" class="b" text-anchor="middle">2009</text>
 <text x="404" y="146" class="b" text-anchor="middle">2010</text>

@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 860 330" width="860" height="330" role="img" aria-labelledby="t d">
 <title id="t">Where the egress rules of an agent are enforced</title>
-<desc id="d">With a pod per sandbox, the sandbox has its own address and the network plugin of the node enforces the NetworkPolicy. With Agent Substrate, several actors share one worker pod and have no address of their own, so Substrate enforces the rules for each actor in its own gateway and allows destinations by hostname.</desc>
+<desc id="d">With a pod per sandbox, the sandbox has its own address and the network plugin of the node enforces the NetworkPolicy. With Agent Substrate, actors can share a worker pod. Each has a private network inside the sandbox and no separate Kubernetes pod IP. The egress gateway checks the destination hostname for each actor.</desc>
 <style>
 .zone{fill:#F5F6F8;stroke:#C9CFD6;stroke-width:1.4}
 .zone.dashed{fill:none;stroke-dasharray:7 6}
@@ -48,19 +48,19 @@ text{font-family:Inter, 'Helvetica Neue', Helvetica, Arial, sans-serif;fill:#4A5
 <path class="edge" d="M645.0 230.0 L645.0 248.0" marker-end="url(#ah)"/>
 </g>
 <text x="36" y="46" class="h">A pod per sandbox</text>
-<text x="466" y="46" class="h">Many actors per worker pod</text>
+<text x="466" y="46" class="h">Three actors on one worker pod</text>
 <text x="215.0" y="95.5" class="b" text-anchor="middle">sandbox pod</text>
-<text x="215.0" y="112.5" class="sub" text-anchor="middle">has its own address</text>
+<text x="215.0" y="112.5" class="sub" text-anchor="middle">one pod IP</text>
 <text x="215.0" y="187.5" class="b" text-anchor="middle">network plugin</text>
 <text x="215.0" y="204.5" class="sub" text-anchor="middle">enforces the NetworkPolicy</text>
 <text x="215.0" y="278.0" class="b" text-anchor="middle">destination</text>
 <text x="535.0" y="97.5" class="b" text-anchor="middle">actor</text>
-<text x="535.0" y="114.5" class="sub" text-anchor="middle">no address</text>
+<text x="535.0" y="114.5" class="sub" text-anchor="middle">private IP</text>
 <text x="645.0" y="97.5" class="b" text-anchor="middle">actor</text>
-<text x="645.0" y="114.5" class="sub" text-anchor="middle">no address</text>
+<text x="645.0" y="114.5" class="sub" text-anchor="middle">private IP</text>
 <text x="755.0" y="97.5" class="b" text-anchor="middle">actor</text>
-<text x="755.0" y="114.5" class="sub" text-anchor="middle">no address</text>
-<text x="645.0" y="197.5" class="b" text-anchor="middle">Substrate gateway</text>
-<text x="645.0" y="214.5" class="sub" text-anchor="middle">allows by hostname, per actor</text>
+<text x="755.0" y="114.5" class="sub" text-anchor="middle">private IP</text>
+<text x="645.0" y="197.5" class="b" text-anchor="middle">Substrate egress gateway</text>
+<text x="645.0" y="214.5" class="sub" text-anchor="middle">checks hostnames for each actor</text>
 <text x="645.0" y="278.0" class="b" text-anchor="middle">destination</text>
 </svg>

@@ -1,6 +1,6 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 150" width="900" height="150" role="img" aria-labelledby="t d">
-<title id="t">The control loops between a queued request and a running worker</title>
-<desc id="d">KEDA watches the queue and activates the first replica. The Horizontal Pod Autoscaler sets the replica count. The ReplicaSet controller creates or deletes pods and is the one that decides which pods go away on scale down. The scheduler places each new pod. If no machine has room, a node autoscaler adds one.</desc>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 248" width="900" height="248" role="img" aria-labelledby="t d">
+<title id="t">How a queued build gets a worker</title>
+<desc id="d">KEDA activates the first worker. The HPA adjusts the replica count while the Deployment is active. The Deployment controller updates the ReplicaSet. Its controller creates pods for the scheduler to place. If no node fits a pod, a node autoscaler can add capacity.</desc>
 <style>
 .zone{fill:#F5F6F8;stroke:#C9CFD6;stroke-width:1.4}
 .zone.dashed{fill:none;stroke-dasharray:7 6}
@@ -27,26 +27,31 @@ text{font-family:Inter, 'Helvetica Neue', Helvetica, Arial, sans-serif;fill:#4A5
 <marker id="ah" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" class="head"/></marker>
 <marker id="ahon" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" class="head on"/></marker>
 </defs>
-<rect x="0" y="0" width="900" height="150" fill="#FFFFFF"/>
+<rect x="0" y="0" width="900" height="248" fill="#FFFFFF"/>
 <g filter="url(#sk7)">
-<rect class="box" x="10" y="40" width="140" height="70" rx="3"/>
-<rect class="box" x="195" y="40" width="140" height="70" rx="3"/>
-<rect class="box on" x="380" y="40" width="140" height="70" rx="3"/>
-<rect class="box" x="565" y="40" width="140" height="70" rx="3"/>
-<rect class="box" x="750" y="40" width="140" height="70" rx="3"/>
-<path class="edge" d="M150.0 75.0 L191.0 75.0" marker-end="url(#ah)"/>
-<path class="edge" d="M335.0 75.0 L376.0 75.0" marker-end="url(#ah)"/>
-<path class="edge" d="M520.0 75.0 L561.0 75.0" marker-end="url(#ah)"/>
-<path class="edge dash" d="M705.0 75.0 L746.0 75.0" marker-end="url(#ah)"/>
+<rect class="box" x="16" y="16" width="160" height="66" rx="3"/>
+<rect class="box" x="16" y="110" width="160" height="66" rx="3"/>
+<rect class="box on" x="242" y="63" width="170" height="66" rx="3"/>
+<rect class="box" x="465" y="63" width="190" height="66" rx="3"/>
+<rect class="box" x="710" y="63" width="174" height="66" rx="3"/>
+<rect class="box" x="468" y="166" width="184" height="66" rx="3"/>
+<path class="edge" d="M176.0 49.0 L209.0 49.0 L209.0 96.0 L238.0 96.0" marker-end="url(#ah)"/>
+<path class="edge" d="M176.0 143.0 L209.0 143.0 L209.0 96.0 L238.0 96.0" marker-end="url(#ah)"/>
+<path class="edge" d="M412.0 96.0 L461.0 96.0" marker-end="url(#ah)"/>
+<path class="edge" d="M655.0 96.0 L706.0 96.0" marker-end="url(#ah)"/>
+<path class="edge dash" d="M797.0 129.0 L797.0 199.0 L656.0 199.0" marker-end="url(#ah)"/>
 </g>
-<text x="80.0" y="71.5" class="b" text-anchor="middle">KEDA</text>
-<text x="80.0" y="88.5" class="sub" text-anchor="middle">watches the queue</text>
-<text x="265.0" y="71.5" class="b" text-anchor="middle">HPA</text>
-<text x="265.0" y="88.5" class="sub" text-anchor="middle">sets the replicas</text>
-<text x="450.0" y="71.5" class="b" text-anchor="middle">ReplicaSet</text>
-<text x="450.0" y="88.5" class="sub" text-anchor="middle">picks the pods</text>
-<text x="635.0" y="71.5" class="b" text-anchor="middle">scheduler</text>
-<text x="635.0" y="88.5" class="sub" text-anchor="middle">places each pod</text>
-<text x="820.0" y="71.5" class="b" text-anchor="middle">node autoscaler</text>
-<text x="820.0" y="88.5" class="sub" text-anchor="middle">adds a machine</text>
+<text x="96.0" y="45.5" class="b" text-anchor="middle">KEDA</text>
+<text x="96.0" y="62.5" class="sub" text-anchor="middle">zero to one</text>
+<text x="96.0" y="139.5" class="b" text-anchor="middle">HPA</text>
+<text x="96.0" y="156.5" class="sub" text-anchor="middle">one to many</text>
+<text x="327.0" y="92.5" class="b" text-anchor="middle">Deployment</text>
+<text x="327.0" y="109.5" class="sub" text-anchor="middle">replica count</text>
+<text x="560.0" y="92.5" class="b" text-anchor="middle">ReplicaSet controller</text>
+<text x="560.0" y="109.5" class="sub" text-anchor="middle">creates pods</text>
+<text x="797.0" y="92.5" class="b" text-anchor="middle">scheduler</text>
+<text x="797.0" y="109.5" class="sub" text-anchor="middle">places each pod</text>
+<text x="560.0" y="195.5" class="b" text-anchor="middle">node autoscaler</text>
+<text x="560.0" y="212.5" class="sub" text-anchor="middle">can add a machine</text>
+<text x="724" y="189" class="el" text-anchor="middle">if no node fits</text>
 </svg>

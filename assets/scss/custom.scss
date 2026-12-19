@@ -105,3 +105,62 @@
 .article .article-container {
   max-width: 960px;
 }
+
+.article-diagram {
+  .diagram-scroll {
+    overflow-x: auto;
+  }
+
+  /* Keep labels at their intended size and follow the site's theme switch. */
+  .diagram-scroll img {
+    display: block;
+    margin: 0 auto;
+    max-width: none;
+    color-scheme: light;
+  }
+
+  @media screen {
+    .dark & .diagram-scroll img {
+      color-scheme: dark;
+    }
+  }
+
+  .diagram-tools {
+    display: none;
+  }
+
+  @media screen and (max-width: 767px) {
+    .diagram-tools {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      border-top: 1px solid rgba(128, 128, 128, 0.35);
+      font-size: 0.85rem;
+
+      a {
+        padding: 0.5rem 0;
+        text-decoration: underline;
+      }
+    }
+
+    figcaption {
+      font-size: 0.95rem;
+    }
+  }
+
+  @media print, (min-width: 768px) {
+    .diagram-scroll img {
+      max-width: 100%;
+    }
+  }
+}
+
+@media (max-width: 400px) {
+  .article .article-style table {
+    hyphens: auto;
+
+    th, td {
+      padding: 0.5rem 0.2rem;
+    }
+  }
+}

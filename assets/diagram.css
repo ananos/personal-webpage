@@ -1,0 +1,20 @@
+/* Overrides for the ink theme used by the sketch diagrams. */
+.sub, .el { fill: #445466; font-size: 14px; }
+.b, .mono { font-size: 15px; }
+.zone { stroke: #8895a4; }
+.edge.on { stroke: #a45b0a; }
+.head.on { fill: #a45b0a; }
+
+@media (prefers-color-scheme: dark) {
+  svg > rect { fill: #23252f; }
+  .zone { fill: #303440; stroke: #848fa4; }
+  .zone.tint { fill: #263b51; stroke: #8fb1d6; }
+  .box { fill: #2e3340; stroke: #c3cedd; }
+  .box.on { fill: #50391e; stroke: #f3b558; }
+  .edge { stroke: #c3cedd; }
+  .head { fill: #c3cedd; }
+  .edge.on { stroke: #f3b558; }
+  .head.on { fill: #f3b558; }
+  .b, .h, .mono { fill: #fafbff; }
+  .sub, .el { fill: #d3dae6; }
+}
