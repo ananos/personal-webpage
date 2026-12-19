@@ -1,29 +1,74 @@
 {
  "theme": "ink",
  "width": 900,
- "height": 190,
+ "height": 150,
  "title": "The control loops between a queued request and a running worker",
  "desc": "KEDA watches the queue and activates the first replica. The Horizontal Pod Autoscaler sets the replica count. The ReplicaSet controller creates or deletes pods and is the one that decides which pods go away on scale down. The scheduler places each new pod. If no machine has room, a node autoscaler adds one.",
  "boxes": [
-  {"id": "keda", "x": 10, "y": 50, "w": 140, "h": 70, "title": "KEDA",
-   "sub": "watches the queue"},
-  {"id": "hpa", "x": 195, "y": 50, "w": 140, "h": 70, "title": "HPA",
-   "sub": "sets the replicas"},
-  {"id": "rs", "x": 380, "y": 50, "w": 140, "h": 70, "title": "ReplicaSet",
-   "sub": "picks the pods", "on": true},
-  {"id": "sched", "x": 565, "y": 50, "w": 140, "h": 70, "title": "scheduler",
-   "sub": "places each pod"},
-  {"id": "nodes", "x": 750, "y": 50, "w": 140, "h": 70, "title": "node autoscaler",
-   "sub": "adds a machine"}
+  {
+   "id": "keda",
+   "x": 10,
+   "y": 40,
+   "w": 140,
+   "h": 70,
+   "title": "KEDA",
+   "sub": "watches the queue"
+  },
+  {
+   "id": "hpa",
+   "x": 195,
+   "y": 40,
+   "w": 140,
+   "h": 70,
+   "title": "HPA",
+   "sub": "sets the replicas"
+  },
+  {
+   "id": "rs",
+   "x": 380,
+   "y": 40,
+   "w": 140,
+   "h": 70,
+   "title": "ReplicaSet",
+   "sub": "picks the pods",
+   "on": true
+  },
+  {
+   "id": "sched",
+   "x": 565,
+   "y": 40,
+   "w": 140,
+   "h": 70,
+   "title": "scheduler",
+   "sub": "places each pod"
+  },
+  {
+   "id": "nodes",
+   "x": 750,
+   "y": 40,
+   "w": 140,
+   "h": 70,
+   "title": "node autoscaler",
+   "sub": "adds a machine"
+  }
  ],
  "edges": [
-  {"from": "keda", "to": "hpa"},
-  {"from": "hpa", "to": "rs"},
-  {"from": "rs", "to": "sched"},
-  {"from": "sched", "to": "nodes", "dash": true}
- ],
- "notes": [
-  {"x": 450, "y": 160, "anchor": "middle",
-   "text": "Each box is a separate control loop. On scale down, the ReplicaSet controller decides which pods go away."}
+  {
+   "from": "keda",
+   "to": "hpa"
+  },
+  {
+   "from": "hpa",
+   "to": "rs"
+  },
+  {
+   "from": "rs",
+   "to": "sched"
+  },
+  {
+   "from": "sched",
+   "to": "nodes",
+   "dash": true
+  }
  ]
 }

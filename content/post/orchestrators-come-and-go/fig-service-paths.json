@@ -1,0 +1,25 @@
+{
+ "theme": "ink",
+ "width": 840,
+ "height": 250,
+ "title": "One Service definition and four ways to implement it on a node",
+ "desc": "A Kubernetes Service gives a stable address to a changing set of pods. On each node, the traffic for that address has been handled by iptables rules, by IPVS, by nftables and by eBPF programs. The Service definition stayed the same throughout.",
+ "boxes": [
+  {"id": "svc", "x": 300, "y": 30, "w": 240, "h": 62, "title": "Service",
+   "sub": "a stable address for our pods", "on": true},
+  {"id": "ipt", "x": 20, "y": 160, "w": 180, "h": 62, "title": "iptables",
+   "sub": "the default"},
+  {"id": "ipvs", "x": 226, "y": 160, "w": 180, "h": 62, "title": "IPVS",
+   "sub": "deprecated in v1.35"},
+  {"id": "nft", "x": 432, "y": 160, "w": 180, "h": 62, "title": "nftables",
+   "sub": "the planned default"},
+  {"id": "ebpf", "x": 638, "y": 160, "w": 180, "h": 62, "title": "eBPF",
+   "sub": "e.g. Cilium"}
+ ],
+ "edges": [
+  {"from": "svc", "to": "ipt", "from_side": "bottom", "to_side": "top", "via": [[420, 126], [110, 126]]},
+  {"from": "svc", "to": "ipvs", "from_side": "bottom", "to_side": "top", "via": [[420, 126], [316, 126]], "dash": true},
+  {"from": "svc", "to": "nft", "from_side": "bottom", "to_side": "top", "via": [[420, 126], [522, 126]]},
+  {"from": "svc", "to": "ebpf", "from_side": "bottom", "to_side": "top", "via": [[420, 126], [728, 126]]}
+ ]
+}
