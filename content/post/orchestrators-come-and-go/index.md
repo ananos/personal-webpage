@@ -433,6 +433,10 @@ their policy, and we have to ask Substrate about the agents.
 
 {{< figure src="fig-policy-enforcement.svg" alt="A sandbox pod has its own address and the network plugin enforces its policy. Actors share a worker pod, and the Substrate gateway enforces the rules for each actor." caption="Where the rules of an agent are enforced, with a pod per sandbox and with Agent Substrate." >}}
 
+We see the same pattern on a developer’s laptop. In [Brig][brig], another
+project I work on, a short file lists the hosts an agent can connect to,
+and a gateway outside the sandbox enforces it.
+
 Kubernetes is changing here as well. In v1.38, we can ask for a pod with
 [no network at all][isolated], apart from loopback (alpha).
 
@@ -692,6 +696,7 @@ could find, and says so when the number comes from the vendor.
 [sandboxnet]: https://github.com/kubernetes-sigs/agent-sandbox/blob/main/extensions/api/v1beta1/sandboxtemplate_types.go
 [substratedocs]: https://docs.cloud.google.com/kubernetes-engine/ai-ml/about-agent-substrate
 [isolated]: https://www.kubernetes.dev/resources/keps/6313/
+[brig]: https://www.brig.sh/
 [techtarget]: https://www.techtarget.com/searchitoperations/news/366643085/Enterprises-fleeing-Broadcom-move-to-OpenShift-Virtualization
 [cloudbolt]: https://www.cloudbolt.io/cii-report-the-mass-exodus-that-never-was/
 [openstack]: https://www.openstack.org
