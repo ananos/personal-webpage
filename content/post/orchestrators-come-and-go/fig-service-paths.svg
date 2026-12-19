@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 840 250" width="840" height="250" role="img" aria-labelledby="t d">
 <title id="t">One Service definition and four ways to implement it on a node</title>
-<desc id="d">A Kubernetes Service gives a stable address to a changing set of pods. On each node, the traffic for that address has been handled by iptables rules, by IPVS, by nftables and by eBPF programs. The Service definition stayed the same throughout.</desc>
+<desc id="d">A Kubernetes ClusterIP Service gives a stable address to a changing set of pods. On each node, the traffic for that address has been handled by iptables rules, by IPVS, by nftables and by eBPF programs. The Service definition stayed the same throughout.</desc>
 <style>
 .zone{fill:#F5F6F8;stroke:#C9CFD6;stroke-width:1.4}
 .zone.dashed{fill:none;stroke-dasharray:7 6}
@@ -39,14 +39,14 @@ text{font-family:Inter, 'Helvetica Neue', Helvetica, Arial, sans-serif;fill:#4A5
 <path class="edge" d="M420.0 92.0 L420.0 126.0 L522.0 126.0 L522.0 156.0" marker-end="url(#ah)"/>
 <path class="edge" d="M420.0 92.0 L420.0 126.0 L728.0 126.0 L728.0 156.0" marker-end="url(#ah)"/>
 </g>
-<text x="420.0" y="57.5" class="b" text-anchor="middle">Service</text>
+<text x="420.0" y="57.5" class="b" text-anchor="middle">ClusterIP Service</text>
 <text x="420.0" y="74.5" class="sub" text-anchor="middle">a stable address for our pods</text>
 <text x="110.0" y="187.5" class="b" text-anchor="middle">iptables</text>
-<text x="110.0" y="204.5" class="sub" text-anchor="middle">the default</text>
+<text x="110.0" y="204.5" class="sub" text-anchor="middle">default on Linux</text>
 <text x="316.0" y="187.5" class="b" text-anchor="middle">IPVS</text>
 <text x="316.0" y="204.5" class="sub" text-anchor="middle">deprecated in v1.35</text>
 <text x="522.0" y="187.5" class="b" text-anchor="middle">nftables</text>
-<text x="522.0" y="204.5" class="sub" text-anchor="middle">the planned default</text>
+<text x="522.0" y="204.5" class="sub" text-anchor="middle">map lookup</text>
 <text x="728.0" y="187.5" class="b" text-anchor="middle">eBPF</text>
 <text x="728.0" y="204.5" class="sub" text-anchor="middle">e.g. Cilium</text>
 </svg>

@@ -1,74 +1,25 @@
 {
  "theme": "ink",
  "width": 900,
- "height": 150,
- "title": "The control loops between a queued request and a running worker",
- "desc": "KEDA watches the queue and activates the first replica. The Horizontal Pod Autoscaler sets the replica count. The ReplicaSet controller creates or deletes pods and is the one that decides which pods go away on scale down. The scheduler places each new pod. If no machine has room, a node autoscaler adds one.",
+ "height": 248,
+ "title": "How a queued build gets a worker",
+ "desc": "KEDA activates the first worker. The HPA adjusts the replica count while the Deployment is active. The Deployment controller updates the ReplicaSet. Its controller creates pods for the scheduler to place. If no node fits a pod, a node autoscaler can add capacity.",
  "boxes": [
-  {
-   "id": "keda",
-   "x": 10,
-   "y": 40,
-   "w": 140,
-   "h": 70,
-   "title": "KEDA",
-   "sub": "watches the queue"
-  },
-  {
-   "id": "hpa",
-   "x": 195,
-   "y": 40,
-   "w": 140,
-   "h": 70,
-   "title": "HPA",
-   "sub": "sets the replicas"
-  },
-  {
-   "id": "rs",
-   "x": 380,
-   "y": 40,
-   "w": 140,
-   "h": 70,
-   "title": "ReplicaSet",
-   "sub": "picks the pods",
-   "on": true
-  },
-  {
-   "id": "sched",
-   "x": 565,
-   "y": 40,
-   "w": 140,
-   "h": 70,
-   "title": "scheduler",
-   "sub": "places each pod"
-  },
-  {
-   "id": "nodes",
-   "x": 750,
-   "y": 40,
-   "w": 140,
-   "h": 70,
-   "title": "node autoscaler",
-   "sub": "adds a machine"
-  }
+  {"id": "keda", "x": 16, "y": 16, "w": 160, "h": 66, "title": "KEDA", "sub": "zero to one"},
+  {"id": "hpa", "x": 16, "y": 110, "w": 160, "h": 66, "title": "HPA", "sub": "one to many"},
+  {"id": "deployment", "x": 242, "y": 63, "w": 170, "h": 66, "title": "Deployment", "sub": "replica count", "on": true},
+  {"id": "rs", "x": 465, "y": 63, "w": 190, "h": 66, "title": "ReplicaSet controller", "sub": "creates pods"},
+  {"id": "sched", "x": 710, "y": 63, "w": 174, "h": 66, "title": "scheduler", "sub": "places each pod"},
+  {"id": "nodes", "x": 468, "y": 166, "w": 184, "h": 66, "title": "node autoscaler", "sub": "can add a machine"}
  ],
  "edges": [
-  {
-   "from": "keda",
-   "to": "hpa"
-  },
-  {
-   "from": "hpa",
-   "to": "rs"
-  },
-  {
-   "from": "rs",
-   "to": "sched"
-  },
-  {
-   "from": "sched",
-   "to": "nodes",
-   "dash": true
-  }
+  {"from": "keda", "to": "deployment", "via": [[209, 49], [209, 96]]},
+  {"from": "hpa", "to": "deployment", "via": [[209, 143], [209, 96]]},
+  {"from": "deployment", "to": "rs"},
+  {"from": "rs", "to": "sched"},
+  {"from": "sched", "to": "nodes", "from_side": "bottom", "to_side": "right", "via": [[797, 199]], "dash": true}
+ ],
+ "notes": [
+  {"x": 724, "y": 189, "text": "if no node fits", "anchor": "middle", "cls": "el"}
  ]
 }

@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 840 385" width="840" height="385" role="img" aria-labelledby="t d">
 <title id="t">What the NetworkPolicy of the build workers allows</title>
-<desc id="d">A build worker in the builds namespace can connect to the artifact store in the artifacts namespace on port 443. Its connections to the Internet are blocked, and connections from other pods to the worker are blocked.</desc>
+<desc id="d">A build worker in the builds namespace can connect to pods labeled app: artifact-store in the artifacts namespace on TCP port 443. Its connections to the Internet are blocked, and connections from other pods to the worker are blocked.</desc>
 <style>
 .zone{fill:#F5F6F8;stroke:#C9CFD6;stroke-width:1.4}
 .zone.dashed{fill:none;stroke-dasharray:7 6}
@@ -46,9 +46,9 @@ text{font-family:Inter, 'Helvetica Neue', Helvetica, Arial, sans-serif;fill:#4A5
 <text x="200.0" y="312.5" class="b" text-anchor="middle">other pods</text>
 <text x="200.0" y="329.5" class="sub" text-anchor="middle">in the same namespace</text>
 <text x="650.0" y="189.5" class="b" text-anchor="middle">artifact store</text>
-<text x="650.0" y="206.5" class="sub" text-anchor="middle">port 443</text>
+<text x="650.0" y="206.5" class="sub" text-anchor="middle">app: artifact-store</text>
 <text x="650.0" y="55.0" class="b" text-anchor="middle">Internet</text>
-<text x="438.0" y="179.0" class="el" text-anchor="middle">allowed</text>
+<text x="438.0" y="179.0" class="el" text-anchor="middle">TCP 443</text>
 <text x="370.0" y="47.0" class="el" text-anchor="middle">blocked</text>
-<text x="234.0" y="257.0" class="el" text-anchor="middle">blocked</text>
+<text x="242.0" y="257.0" class="el" text-anchor="middle">blocked</text>
 </svg>
