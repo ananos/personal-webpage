@@ -1,0 +1,23 @@
+{
+ "theme": "ink",
+ "width": 820,
+ "height": 170,
+ "title": "The instance count in three systems",
+ "desc": "Windows Azure Cloud Services, Marathon on Mesos and a Kubernetes Deployment each let us state how many instances of a worker we want. Azure used an Instances element with a count attribute, Marathon an instances field and Kubernetes a replicas field.",
+ "boxes": [
+  {"id": "azure", "x": 20, "y": 40, "w": 240, "h": 70, "title": "Azure Cloud Services",
+   "sub": "<Instances count=\"10\"/>"},
+  {"id": "marathon", "x": 290, "y": 40, "w": 240, "h": 70, "title": "Marathon on Mesos",
+   "sub": "\"instances\": 10"},
+  {"id": "k8s", "x": 560, "y": 40, "w": 240, "h": 70, "title": "Kubernetes Deployment",
+   "sub": "replicas: 10", "on": true}
+ ],
+ "edges": [
+  {"from": "azure", "to": "marathon"},
+  {"from": "marathon", "to": "k8s"}
+ ],
+ "notes": [
+  {"x": 410, "y": 145, "anchor": "middle",
+   "text": "We state how many copies we want. The platform keeps that many running."}
+ ]
+}
