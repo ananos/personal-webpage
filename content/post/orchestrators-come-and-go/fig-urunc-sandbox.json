@@ -1,0 +1,29 @@
+{
+ "theme": "ink",
+ "width": 860,
+ "height": 330,
+ "title": "The sandbox of the urunc example",
+ "desc": "On the node, urunc starts QEMU, and QEMU boots a microVM. The guest runs a Linux kernel, the urunit init and the Python application. A client pod sends a command to the application over HTTP.",
+ "zones": [
+  {"x": 230, "y": 20, "w": 610, "h": 290, "label": "node", "sub": "KVM", "style": "solid"},
+  {"x": 480, "y": 58, "w": 334, "h": 236, "label": "microVM", "style": "tint"}
+ ],
+ "boxes": [
+  {"id": "client", "x": 20, "y": 94, "w": 170, "h": 58, "title": "client pod", "sub": "curl"},
+  {"id": "urunc", "x": 258, "y": 160, "w": 180, "h": 56, "title": "urunc", "sub": "starts the monitor",
+   "mono": true, "shape": "hex"},
+  {"id": "qemu", "x": 258, "y": 236, "w": 180, "h": 56, "title": "QEMU", "sub": "boots the guest",
+   "shape": "hex"},
+  {"id": "app", "x": 506, "y": 98, "w": 282, "h": 54, "title": "Python application",
+   "sub": "runs our command", "on": true},
+  {"id": "init", "x": 506, "y": 164, "w": 282, "h": 54, "title": "urunit", "sub": "the init of the guest",
+   "mono": true},
+  {"id": "kernel", "x": 506, "y": 230, "w": 282, "h": 54, "title": "Linux kernel",
+   "sub": "6.18.0urunc"}
+ ],
+ "edges": [
+  {"from": "client", "to": "app", "label": "HTTP", "label_dx": -70, "label_dy": -8, "on": true},
+  {"from": "urunc", "to": "qemu"},
+  {"from": "qemu", "to": "kernel", "from_side": "right", "to_side": "left"}
+ ]
+}

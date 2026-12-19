@@ -1,0 +1,68 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 220" width="880" height="220" role="img" aria-labelledby="t d">
+<title id="t">A rolling update of ten workers with a surge of two</title>
+<desc id="d">Four steps of a rollout with maxUnavailable 0 and maxSurge 2. At the start the old ReplicaSet has ten pods and the new one has none. Then the new ReplicaSet starts two pods while the old one keeps ten. Once the two are ready, the old ReplicaSet goes down to eight and the new one starts two more. At the end the old ReplicaSet has no pods and the new one has ten.</desc>
+<style>
+.zone{fill:#F5F6F8;stroke:#C9CFD6;stroke-width:1.4}
+.zone.dashed{fill:none;stroke-dasharray:7 6}
+.zone.tint{fill:#EEF3FA;stroke:#5C7A99}
+.box{fill:#FFFFFF;stroke:#0E2233;stroke-width:1.6}
+.box.on{fill:#FBEBD2;stroke:#B9761C;stroke-width:2}
+.edge{fill:none;stroke:#0E2233;stroke-width:1.5}
+.edge.dash{stroke-dasharray:6 5}
+.edge.on{stroke:#E7A33E;stroke-width:2}
+.head{fill:#0E2233}
+.head.on{fill:#E7A33E}
+.bar{fill:#C9CFD6;stroke:#0E2233;stroke-width:1.2}
+.bar.on{fill:#E7A33E;stroke:#B9761C}
+text{font-family:Inter, 'Helvetica Neue', Helvetica, Arial, sans-serif;fill:#4A5561;font-size:13px}
+.h{font-weight:700;fill:#0E2233;font-size:15px;letter-spacing:.02em}
+.b{font-weight:600;fill:#0E2233;font-size:14.5px}
+.mono{font-family:Menlo, 'SFMono-Regular', Consolas, monospace;font-weight:600;fill:#0E2233;font-size:14px}
+.sub{fill:#8A949E;font-size:12px}
+.el{fill:#4A5561;font-size:11.5px;font-style:italic}
+.val{fill:#0E2233;font-size:12px;font-weight:600}
+</style>
+<defs>
+<filter id="sk7" x="-2%" y="-2%" width="104%" height="104%"><feTurbulence type="fractalNoise" baseFrequency="0.035" numOctaves="2" seed="7" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="3.2"/></filter>
+<marker id="ah" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" class="head"/></marker>
+<marker id="ahon" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" class="head on"/></marker>
+</defs>
+<rect x="0" y="0" width="880" height="220" fill="#FFFFFF"/>
+<g filter="url(#sk7)">
+<rect class="zone dashed" x="20" y="20" width="195" height="180" rx="3"/>
+<rect class="zone dashed" x="235" y="20" width="195" height="180" rx="3"/>
+<rect class="zone dashed" x="450" y="20" width="195" height="180" rx="3"/>
+<rect class="zone dashed" x="665" y="20" width="195" height="180" rx="3"/>
+<rect class="box" x="37" y="62" width="160" height="54" rx="3"/>
+<rect class="box on" x="37" y="130" width="160" height="54" rx="3"/>
+<rect class="box" x="252" y="62" width="160" height="54" rx="3"/>
+<rect class="box on" x="252" y="130" width="160" height="54" rx="3"/>
+<rect class="box" x="467" y="62" width="160" height="54" rx="3"/>
+<rect class="box on" x="467" y="130" width="160" height="54" rx="3"/>
+<rect class="box" x="682" y="62" width="160" height="54" rx="3"/>
+<rect class="box on" x="682" y="130" width="160" height="54" rx="3"/>
+<path class="edge" d="M197.0 157.0 L248.0 157.0" marker-end="url(#ah)"/>
+<path class="edge" d="M412.0 157.0 L463.0 157.0" marker-end="url(#ah)"/>
+<path class="edge dash" d="M627.0 157.0 L678.0 157.0" marker-end="url(#ah)"/>
+</g>
+<text x="36" y="46" class="h">Start</text>
+<text x="251" y="46" class="h">Surge</text>
+<text x="466" y="46" class="h">Replace</text>
+<text x="681" y="46" class="h">Done</text>
+<text x="117.0" y="85.5" class="b" text-anchor="middle">old ReplicaSet</text>
+<text x="117.0" y="102.5" class="sub" text-anchor="middle">10 pods</text>
+<text x="117.0" y="153.5" class="b" text-anchor="middle">new ReplicaSet</text>
+<text x="117.0" y="170.5" class="sub" text-anchor="middle">no pods</text>
+<text x="332.0" y="85.5" class="b" text-anchor="middle">old ReplicaSet</text>
+<text x="332.0" y="102.5" class="sub" text-anchor="middle">10 pods</text>
+<text x="332.0" y="153.5" class="b" text-anchor="middle">new ReplicaSet</text>
+<text x="332.0" y="170.5" class="sub" text-anchor="middle">2 starting</text>
+<text x="547.0" y="85.5" class="b" text-anchor="middle">old ReplicaSet</text>
+<text x="547.0" y="102.5" class="sub" text-anchor="middle">8 pods</text>
+<text x="547.0" y="153.5" class="b" text-anchor="middle">new ReplicaSet</text>
+<text x="547.0" y="170.5" class="sub" text-anchor="middle">2 ready, 2 starting</text>
+<text x="762.0" y="85.5" class="b" text-anchor="middle">old ReplicaSet</text>
+<text x="762.0" y="102.5" class="sub" text-anchor="middle">no pods</text>
+<text x="762.0" y="153.5" class="b" text-anchor="middle">new ReplicaSet</text>
+<text x="762.0" y="170.5" class="sub" text-anchor="middle">10 pods</text>
+</svg>

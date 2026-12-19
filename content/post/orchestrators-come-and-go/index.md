@@ -47,6 +47,8 @@ To show what I mean, I’ll go through four questions.
 Each section ends with what we kept and what we swapped. There’s also a
 short list of the tools at the end, for reference.
 
+{{< figure src="fig-timeline.svg" alt="Opsware 1999, vSphere 2003, Mesos 2009, Azure Cloud Services 2010, CloudFormation 2011, Docker 2013, Kubernetes 2014 and Agent Substrate 2026, each with the abstraction it brought." caption="Some of the tools in this post and what each one left us with. The spacing is not to scale." >}}
+
 ## Workers: the instance count
 
 Let us consider a simple use-case. We have a queue of build requests and
@@ -102,6 +104,8 @@ This is where the [Deployment][deployment] comes in. The Deployment
 controller creates a new ReplicaSet. Assuming all ten workers are healthy,
 it can start two new ones. If neither becomes ready, it won’t scale down
 the old ReplicaSet.
+
+{{< figure src="fig-rollout.svg" alt="Four steps: the old ReplicaSet goes from ten pods to eight and then to none, while the new one goes from none to two, four and ten." caption="A rolling update of ten workers with two extra pods and none unavailable." >}}
 
 Changing the number of replicas from ten to twenty doesn’t trigger a
 rollout. Changing the image in the pod template does.
@@ -373,6 +377,8 @@ spec:
 Nobody can connect to a worker. A worker can connect to the pods in
 the `artifacts` namespace on port 443. (We’d also have to allow DNS.)
 
+{{< figure src="fig-network-policy.svg" alt="The build worker can reach the artifact store. Its connections to the Internet and the connections from other pods are blocked." caption="What the policy of the build workers allows." >}}
+
 The idea is not new. In OpenStack, a [security group][secgroups] is a
 set of firewall rules attached to the port of a VM. What changed is how
 we select the workloads. We don’t list addresses. We select pods by
@@ -424,6 +430,8 @@ address of its own. Many actors share a worker pod, so a NetworkPolicy
 on that pod can’t tell them apart. Substrate enforces the rules in its
 own gateway. We’ve seen this before: `kubectl` shows us the workers and
 their policy, and we have to ask Substrate about the agents.
+
+{{< figure src="fig-policy-enforcement.svg" alt="A sandbox pod has its own address and the network plugin enforces its policy. Actors share a worker pod, and the Substrate gateway enforces the rules for each actor." caption="Where the rules of an agent are enforced, with a pod per sandbox and with Agent Substrate." >}}
 
 Kubernetes is changing here as well. In v1.38, we can ask for a pod with
 [no network at all][isolated], apart from loopback (alpha).
@@ -498,6 +506,8 @@ For this example we need KVM, urunc and the corresponding RuntimeClass.
 The [walkthrough][uruncdemo] includes instructions for building the
 image and creating the sandbox.
 
+{{< figure src="fig-urunc-sandbox.svg" alt="On the node, urunc starts QEMU, which boots a microVM with a Linux kernel, urunit and the Python application. A client pod reaches the application over HTTP." caption="The sandbox of the example. The guest runs a kernel, an init and our application." >}}
+
 With the sandbox up and running, we can ask the Python application to
 run `uname -r` for us. From the same namespace, we run the following
 command.
@@ -525,10 +535,18 @@ kubectl get nodes -o wide
 Why go through the Python application to run `uname`? Why don’t we use
 `kubectl exec`?
 
-Well, in this setup we don’t run a guest agent inside the VM, so
-`kubectl exec` doesn’t work. We can deploy the application using the
-same Kubernetes tools. As soon as we want to have a look inside the VM,
-we need to know a bit more about how we started it.
+Well, have a look at the figure again. The guest runs a kernel, an init
+and our application. urunc puts nothing of its own in there. This is by
+design. The guest stays small, and there’s no extra component inside it
+for someone to attack.
+
+`kubectl exec` needs something inside the sandbox to start a second
+process. In this guest there’s no such component. If we want to run a
+command, the application has to offer a way to do it, as our Python
+server does.
+
+So, we deploy the application with the same Kubernetes tools. What we
+can do with it once it’s running depends on what we put in the guest.
 
 I wonder how many of us would have included “I should be able to get
 a shell” or “I should be able to retrieve a core dump” in the list of
@@ -536,8 +554,8 @@ requirements we started with.
 
 **What we kept:** the container image and the pod definition. **What we
 swapped:** the kernel under the application, with one line in the pod
-template. What we may lose on the way are the things we never wrote
-down as requirements.
+template. A shell in the guest becomes a choice we make when we build
+the image.
 
 ## So, what do we bet on?
 

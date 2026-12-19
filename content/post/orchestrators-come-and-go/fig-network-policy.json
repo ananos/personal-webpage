@@ -1,0 +1,27 @@
+{
+ "theme": "ink",
+ "width": 840,
+ "height": 385,
+ "title": "What the NetworkPolicy of the build workers allows",
+ "desc": "A build worker in the builds namespace can connect to the artifact store in the artifacts namespace on port 443. Its connections to the Internet are blocked, and connections from other pods to the worker are blocked.",
+ "zones": [
+  {"x": 20, "y": 100, "w": 360, "h": 265, "label": "namespace: builds", "style": "dashed"},
+  {"x": 480, "y": 110, "w": 340, "h": 150, "label": "namespace: artifacts", "style": "dashed"}
+ ],
+ "boxes": [
+  {"id": "worker", "x": 60, "y": 155, "w": 280, "h": 62, "title": "build worker",
+   "sub": "app: build-worker", "on": true},
+  {"id": "other", "x": 60, "y": 285, "w": 280, "h": 62, "title": "other pods",
+   "sub": "in the same namespace"},
+  {"id": "store", "x": 540, "y": 150, "w": 220, "h": 72, "title": "artifact store",
+   "sub": "port 443", "shape": "cyl"},
+  {"id": "net", "x": 540, "y": 10, "w": 220, "h": 80, "title": "Internet",
+   "shape": "cloud"}
+ ],
+ "edges": [
+  {"from": "worker", "to": "store", "label": "allowed", "on": true},
+  {"from": "worker", "to": "net", "from_side": "top", "to_side": "left",
+   "via": [[200, 55]], "label": "blocked", "label_dx": 170, "label_dy": -58, "dash": true},
+  {"from": "other", "to": "worker", "label": "blocked", "label_dx": 34, "label_dy": 4, "dash": true}
+ ]
+}
