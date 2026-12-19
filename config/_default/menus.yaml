@@ -10,9 +10,6 @@ main:
   - name: Experience
     url: '#section-experience'
     weight: 20
-  #- name: Posts
-  #  url: '#posts'
-  #  weight: 20
   #- name: Projects
   #  url: '#projects'
   #  weight: 30
@@ -22,6 +19,9 @@ main:
   - name: Publications
     url: '#section-collection'
     weight: 50
+  - name: Blog
+    url: '#posts'
+    weight: 55
   - name: Contact
     url: '#contact'
     weight: 60
